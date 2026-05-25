@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <h1>Sistema de Gestión</h1>
+        <ul>
+            <li><a href="#clientes" onclick="mostrarSeccion('clientes')">Clientes</a></li>
+            <li><a href="#proveedores" onclick="mostrarSeccion('proveedores')">Proveedores</a></li>
+            <li><a href="#productos" onclick="mostrarSeccion('productos')">Productos</a></li>
+            <li><a href="#ventas" onclick="mostrarSeccion('ventas')">Ventas</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Sección Clientes -->
+        <section id="clientes" class="seccion">
+            <h2>Gestión de Clientes</h2>
+            <button onclick="mostrarFormulario('cliente')">Nuevo Cliente</button>
+            <div id="formularioCliente" class="formulario" style="display: none;">
+                <h3>Nuevo Cliente</h3>
+                <form id="formCliente" onsubmit="guardarCliente(event)">
+                    <input type="text" name="nombre" placeholder="Nombre" required>
+                    <input type="email" name="email" placeholder="Email">
+                    <input type="tel" name="telefono" placeholder="Teléfono">
+                    <textarea name="direccion" placeholder="Dirección"></textarea>
+                    <button type="submit">Guardar</button>
+                    <button type="button" onclick="cerrarFormulario('cliente')">Cancelar</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes"></tbody>
+            </table>
+        </section>
+
+        <!-- Sección Proveedores -->
+        <section id="proveedores" class="seccion" style="display: none;">
+            <h2>Gestión de Proveedores</h2>
+            <button onclick="mostrarFormulario('proveedor')">Nuevo Proveedor</button>
+            <div id="formularioProveedor" class="formulario" style="display: none;">
+                <h3>Nuevo Proveedor</h3>
+                <form id="formProveedor" onsubmit="guardarProveedor(event)">
+                    <input type="text" name="nombre" placeholder="Nombre" required>
+                    <input type="email" name="email" placeholder="Email">
+                    <input type="tel" name="telefono" placeholder="Teléfono">
+                    <textarea name="direccion" placeholder="Dirección"></textarea>
+                    <button type="submit">Guardar</button>
+                    <button type="button" onclick="cerrarFormulario('proveedor')">Cancelar</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Dirección</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaProveedores"></tbody>
+            </table>
+        </section>
+
+        <!-- Sección Productos -->
+        <section id="productos" class="seccion" style="display: none;">
+            <h2>Gestión de Productos</h2>
+            <button onclick="mostrarFormulario('producto')">Nuevo Producto</button>
+            <div id="formularioProducto" class="formulario" style="display: none;">
+                <h3>Nuevo Producto</h3>
+                <form id="formProducto" onsubmit="guardarProducto(event)">
+                    <input type="text" name="nombre" placeholder="Nombre" required>
+                    <textarea name="descripcion" placeholder="Descripción"></textarea>
+                    <input type="number" name="precio" placeholder="Precio" step="0.01" required>
+                    <input type="number" name="stock" placeholder="Stock" required>
+                    <select name="proveedor_id" required>
+                        <option value="">Seleccione un proveedor</option>
+                    </select>
+                    <button type="submit">Guardar</button>
+                    <button type="button" onclick="cerrarFormulario('producto')">Cancelar</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Proveedor</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaProductos"></tbody>
+            </table>
+        </section>
+
+        <!-- Sección Ventas -->
+        <section id="ventas" class="seccion" style="display: none;">
+            <h2>Gestión de Ventas</h2>
+            <button onclick="mostrarFormulario('venta')">Nueva Venta</button>
+            <div id="formularioVenta" class="formulario" style="display: none;">
+                <h3>Nueva Venta</h3>
+                <form id="formVenta" onsubmit="guardarVenta(event)">
+                    <select name="cliente_id" required>
+                        <option value="">Seleccione un cliente</option>
+                    </select>
+                    <input type="number" name="total" placeholder="Total" step="0.01" required>
+                    <button type="submit">Guardar</button>
+                    <button type="button" onclick="cerrarFormulario('venta')">Cancelar</button>
+                </form>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVentas"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html> 
